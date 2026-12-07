@@ -1,0 +1,9 @@
+firmware: bios
+commit: 91bbf06f9d14536fddc2ca3048b9cc2f886d85d2
+updated: 2026-12-07T22:14:01Z
+  total 48
+  -rw-r--r-- 1 root root    94 Dec  7 22:14 STATUS.txt
+  -rw-r--r-- 1 root root  4032 Dec  7 22:13 failure.png
+  -rw-r--r-- 1 root root 10453 Dec  7 22:13 harness.log
+  -rw-r--r-- 1 root root     0 Dec  7 21:48 qemu.log
+  -rw-r--r-- 1 root root 25574 Dec  7 22:04 serial.log
