@@ -55,3 +55,60 @@ jobs:
             out/*.sha256
           if-no-files-found: error
           retention-days: 30
+
+  # A green build only proves mkarchiso exited 0. This job actually boots the
+  # ISO and fails the workflow unless the live session reaches the niri
+  # desktop, once on SeaBIOS (legacy) and once on OVMF (UEFI).
+  boot-test:
+    name: Boot test (${{ matrix.firmware }})
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    container:
+      image: archlinux:base-devel
+
+    strategy:
+      fail-fast: false
+      matrix:
+        firmware: [bios, uefi]
+
+    steps:
+      # git must exist before actions/checkout runs
+      - name: Install QEMU, OVMF firmware and Python
+        run: |
+          pacman -Syu --noconfirm --needed \
+            qemu-system-x86 edk2-ovmf python git
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download ISO artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: d4rthv4der-linux-iso
+          path: iso
+
+      - name: Boot the ISO in QEMU (${{ matrix.firmware }})
+        run: |
+          set -euo pipefail
+          iso=""
+          for f in iso/*.iso; do iso="$f"; break; done
+          test -n "$iso" || { echo "::error::No ISO in the downloaded artifact"; exit 1; }
+          echo "Testing $iso"
+          python .github/scripts/qemu-smoke-test.py \
+            --iso "$iso" \
+            --firmware "${{ matrix.firmware }}" \
+            --timeout 900 \
+            --outdir "boot-${{ matrix.firmware }}"
+
+      # Screenshots and logs are kept on failure as well, so a red run can be
+      # diagnosed without rebuilding the ISO.
+      - name: Upload boot diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boot-${{ matrix.firmware }}-diagnostics
+          path: boot-${{ matrix.firmware }}/
+          if-no-files-found: ignore
+          retention-days: 7

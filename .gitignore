@@ -4,6 +4,14 @@ work/
 *.iso
 *.sha256
 
+# Python bytecode (boot test scripts)
+__pycache__/
+
+# Local boot-test output from .github/scripts/qemu-smoke-test.py
+boot-test/
+boot-bios/
+boot-uefi/
+
 # Injected at build time by .github/scripts/build-paru.sh
 archiso/airootfs/usr/bin/paru
 archiso/airootfs/etc/paru.conf

@@ -83,6 +83,27 @@ When the run is green (≈20–45 min, mostly downloads), open the run, scroll t
 
 > Artifacts expire after 30 days (`retention-days: 30` in the workflow).
 
+### The ISO is booted before the build is called green
+
+`mkarchiso` exiting 0 means the files were assembled, not that the result
+works. So the `boot-test` job (a matrix of `bios` and `uefi`) downloads the
+fresh ISO, boots it in QEMU on SeaBIOS and on OVMF, and waits up to 15 minutes
+for the live session to reach niri.
+
+It does not need anything special inside the ISO: niri spawns
+`swaybg -c 1a0000`, so a working desktop paints the whole screen that dark red.
+The job checks the emulated screen with the QEMU monitor's `screendump` and
+passes as soon as at least 50% of the pixels are the wallpaper colour. A panic,
+a niri crash or a session that never autostarts leaves a black screen, so the
+run fails. Screenshots and the QEMU/serial logs are uploaded as
+`boot-<firmware>-diagnostics` (kept 7 days), also when the run fails.
+
+To run it locally on the built ISO (needs `qemu-system-x86`, `edk2-ovmf`,
+`python`):
+```bash
+python .github/scripts/qemu-smoke-test.py --iso out/d4rthv4der-linux-*.iso --firmware uefi
+```
+
 ## 3. Write the USB stick
 
 Linux/macOS:
