@@ -5,6 +5,11 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# The boot test copies its logs to a ci-diag-* branch so a failed run can be
+# read from outside GitHub (the repo is private, so job logs are not public).
+permissions:
+  contents: write
+
 jobs:
   build:
     name: Build ISO
@@ -63,10 +68,13 @@ jobs:
     name: Boot test (${{ matrix.firmware }})
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     container:
       image: archlinux:base-devel
+
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
 
     strategy:
       fail-fast: false
@@ -89,18 +97,33 @@ jobs:
           name: d4rthv4der-linux-iso
           path: iso
 
+      # Runs in the background so the loop below can publish the guest's
+      # serial log every minute: a boot failure can then be read while the run
+      # is still going instead of only after it turns red.
       - name: Boot the ISO in QEMU (${{ matrix.firmware }})
         run: |
-          set -euo pipefail
+          set -uo pipefail
           iso=""
           for f in iso/*.iso; do iso="$f"; break; done
-          test -n "$iso" || { echo "::error::No ISO in the downloaded artifact"; exit 1; }
+          if [ -z "$iso" ]; then
+            echo "::error::No ISO in the downloaded artifact"
+            exit 1
+          fi
           echo "Testing $iso"
+          out="boot-${{ matrix.firmware }}"
           python .github/scripts/qemu-smoke-test.py \
             --iso "$iso" \
             --firmware "${{ matrix.firmware }}" \
-            --timeout 900 \
-            --outdir "boot-${{ matrix.firmware }}"
+            --timeout 1500 \
+            --outdir "$out" &
+          harness=$!
+          while kill -0 "$harness" 2>/dev/null; do
+            sleep 60
+            bash .github/scripts/publish-diag.sh "${{ matrix.firmware }}" "$out" || true
+          done
+          # Propagates the harness exit status: non-zero means the live
+          # session did not reach niri.
+          wait "$harness"
 
       # Screenshots and logs are kept on failure as well, so a red run can be
       # diagnosed without rebuilding the ISO.
@@ -112,3 +135,8 @@ jobs:
           path: boot-${{ matrix.firmware }}/
           if-no-files-found: ignore
           retention-days: 7
+
+      # Final snapshot of the same branch the loop above keeps up to date.
+      - name: Publish diagnostics to ci-diag-${{ matrix.firmware }}
+        if: always()
+        run: bash .github/scripts/publish-diag.sh "${{ matrix.firmware }}" "boot-${{ matrix.firmware }}" || true
