@@ -1,0 +1,198 @@
+Booting d4rthv4der-linux-2026.12.07-x86_64.iso (1441 MiB) with UEFI firmware
+UEFI firmware: /usr/share/edk2/x64/OVMF_CODE.4m.fd
+QEMU: /usr/sbin/qemu-system-x86_64 -name d4rthv4der-uefi -machine q35 -accel tcg,thread=multi -cpu max -smp 4 -m 3072 -display none -vga std -monitor unix:/__w/d4rthv4der-linux/d4rthv4der-linux/boot-uefi/monitor.sock,server=on,wait=off -serial file:/__w/d4rthv4der-linux/d4rthv4der-linux/boot-uefi/serial.log -cdrom /__w/d4rthv4der-linux/d4rthv4der-linux/iso/d4rthv4der-linux-2026.12.07-x86_64.iso -boot order=d,menu=off -no-reboot -nic user,model=e1000 -rtc base=utc -drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/x64/OVMF_CODE.4m.fd -drive if=pflash,format=raw,file=/__w/d4rthv4der-linux/d4rthv4der-linux/boot-uefi/OVMF_VARS.fd
+t+   2s  1280x800  wallpaper coverage   0.0%
+t+  12s  1280x800  wallpaper coverage   0.0%
+t+  22s  1280x800  wallpaper coverage   0.0%
+t+  33s  1280x800  wallpaper coverage   0.0%
+t+  43s  1280x800  wallpaper coverage   0.0%
+t+  53s  1280x800  wallpaper coverage   0.0%
+t+  63s  1280x800  wallpaper coverage   0.0%
+t+  74s  1280x800  wallpaper coverage   0.0%
+t+  84s  1280x800  wallpaper coverage   0.0%
+t+  95s  1280x800  wallpaper coverage   0.0%
+t+ 105s  1280x800  wallpaper coverage   0.0%
+t+ 115s  1280x800  wallpaper coverage   0.0%
+t+ 125s  1280x800  wallpaper coverage   0.0%
+t+ 136s  1280x800  wallpaper coverage   0.0%
+t+ 146s  1280x800  wallpaper coverage   0.0%
+t+ 157s  1280x800  wallpaper coverage   0.0%
+t+ 167s  1280x800  wallpaper coverage   0.0%
+t+ 177s  1280x800  wallpaper coverage   0.0%
+t+ 187s  1280x800  wallpaper coverage   0.0%
+t+ 198s  1280x800  wallpaper coverage   0.0%
+t+ 208s  1280x800  wallpaper coverage   0.0%
+t+ 218s  1280x800  wallpaper coverage   0.0%
+t+ 229s  1280x800  wallpaper coverage   0.0%
+t+ 239s  1280x800  wallpaper coverage   0.0%
+t+ 249s  1280x800  wallpaper coverage   0.0%
+t+ 260s  1280x800  wallpaper coverage   0.0%
+t+ 270s  1280x800  wallpaper coverage   0.0%
+t+ 280s  1280x800  wallpaper coverage   0.0%
+t+ 291s  1280x800  wallpaper coverage   0.0%
+t+ 301s  1280x800  wallpaper coverage   0.0%
+t+ 311s  1280x800  wallpaper coverage   0.0%
+t+ 322s  1280x800  wallpaper coverage   0.0%
+t+ 332s  1280x800  wallpaper coverage   0.0%
+t+ 342s  1280x800  wallpaper coverage   0.0%
+t+ 353s  1280x800  wallpaper coverage   0.0%
+t+ 363s  1280x800  wallpaper coverage   0.0%
+t+ 373s  1280x800  wallpaper coverage   0.0%
+t+ 384s  1280x800  wallpaper coverage   0.0%
+t+ 394s  1280x800  wallpaper coverage   0.0%
+t+ 404s  1280x800  wallpaper coverage   0.0%
+t+ 415s  1280x800  wallpaper coverage   0.0%
+t+ 425s  1280x800  wallpaper coverage   0.0%
+t+ 435s  1280x800  wallpaper coverage   0.0%
+t+ 446s  1280x800  wallpaper coverage   0.0%
+t+ 456s  1280x800  wallpaper coverage   0.0%
+t+ 466s  1280x800  wallpaper coverage   0.0%
+t+ 477s  1280x800  wallpaper coverage   0.0%
+t+ 487s  1280x800  wallpaper coverage   0.0%
+t+ 497s  1280x800  wallpaper coverage   0.0%
+t+ 508s  1280x800  wallpaper coverage   0.0%
+t+ 518s  1280x800  wallpaper coverage   0.0%
+t+ 528s  1280x800  wallpaper coverage   0.0%
+t+ 539s  1280x800  wallpaper coverage   0.0%
+t+ 549s  1280x800  wallpaper coverage   0.0%
+t+ 559s  1280x800  wallpaper coverage   0.0%
+t+ 570s  1280x800  wallpaper coverage   0.0%
+t+ 580s  1280x800  wallpaper coverage   0.0%
+t+ 590s  1280x800  wallpaper coverage   0.0%
+t+ 601s  1280x800  wallpaper coverage   0.0%
+t+ 611s  1280x800  wallpaper coverage   0.0%
+t+ 621s  1280x800  wallpaper coverage   0.0%
+t+ 632s  1280x800  wallpaper coverage   0.0%
+t+ 642s  1280x800  wallpaper coverage   0.0%
+t+ 652s  1280x800  wallpaper coverage   0.0%
+t+ 663s  1280x800  wallpaper coverage   0.0%
+t+ 673s  1280x800  wallpaper coverage   0.0%
+t+ 683s  1280x800  wallpaper coverage   0.0%
+t+ 694s  1280x800  wallpaper coverage   0.0%
+t+ 704s  1280x800  wallpaper coverage   0.0%
+t+ 714s  1280x800  wallpaper coverage   0.0%
+t+ 725s  1280x800  wallpaper coverage   0.0%
+t+ 735s  1280x800  wallpaper coverage   0.0%
+t+ 745s  1280x800  wallpaper coverage   0.0%
+t+ 756s  1280x800  wallpaper coverage   0.0%
+t+ 766s  1280x800  wallpaper coverage   0.0%
+t+ 776s  1280x800  wallpaper coverage   0.0%
+t+ 787s  1280x800  wallpaper coverage   0.0%
+t+ 797s  1280x800  wallpaper coverage   0.0%
+t+ 807s  1280x800  wallpaper coverage   0.0%
+t+ 818s  1280x800  wallpaper coverage   0.0%
+t+ 828s  1280x800  wallpaper coverage   0.0%
+t+ 838s  1280x800  wallpaper coverage   0.0%
+t+ 849s  1280x800  wallpaper coverage   0.0%
+t+ 859s  1280x800  wallpaper coverage   0.0%
+t+ 869s  1280x800  wallpaper coverage   0.0%
+t+ 880s  1280x800  wallpaper coverage   0.0%
+t+ 890s  1280x800  wallpaper coverage   0.0%
+t+ 900s  1280x800  wallpaper coverage   0.0%
+t+ 911s  1280x800  wallpaper coverage   0.0%
+t+ 921s  1280x800  wallpaper coverage   0.0%
+t+ 931s  1280x800  wallpaper coverage   0.0%
+t+ 942s  1280x800  wallpaper coverage   0.0%
+t+ 952s  1280x800  wallpaper coverage   0.0%
+t+ 962s  1280x800  wallpaper coverage   0.0%
+t+ 973s  1280x800  wallpaper coverage   0.0%
+t+ 983s  1280x800  wallpaper coverage   0.0%
+t+ 993s  1280x800  wallpaper coverage   0.0%
+t+1004s  1280x800  wallpaper coverage   0.0%
+t+1014s  1280x800  wallpaper coverage   0.0%
+t+1024s  1280x800  wallpaper coverage   0.0%
+t+1035s  1280x800  wallpaper coverage   0.0%
+t+1045s  1280x800  wallpaper coverage   0.0%
+t+1055s  1280x800  wallpaper coverage   0.0%
+t+1066s  1280x800  wallpaper coverage   0.0%
+t+1076s  1280x800  wallpaper coverage   0.0%
+t+1086s  1280x800  wallpaper coverage   0.0%
+t+1097s  1280x800  wallpaper coverage   0.0%
+t+1107s  1280x800  wallpaper coverage   0.0%
+t+1117s  1280x800  wallpaper coverage   0.0%
+t+1128s  1280x800  wallpaper coverage   0.0%
+t+1138s  1280x800  wallpaper coverage   0.0%
+t+1148s  1280x800  wallpaper coverage   0.0%
+t+1159s  1280x800  wallpaper coverage   0.0%
+t+1169s  1280x800  wallpaper coverage   0.0%
+t+1179s  1280x800  wallpaper coverage   0.0%
+t+1190s  1280x800  wallpaper coverage   0.0%
+t+1200s  1280x800  wallpaper coverage   0.0%
+t+1210s  1280x800  wallpaper coverage   0.0%
+t+1221s  1280x800  wallpaper coverage   0.0%
+t+1231s  1280x800  wallpaper coverage   0.0%
+t+1241s  1280x800  wallpaper coverage   0.0%
+t+1252s  1280x800  wallpaper coverage   0.0%
+t+1262s  1280x800  wallpaper coverage   0.0%
+t+1272s  1280x800  wallpaper coverage   0.0%
+t+1283s  1280x800  wallpaper coverage   0.0%
+t+1293s  1280x800  wallpaper coverage   0.0%
+t+1303s  1280x800  wallpaper coverage   0.0%
+t+1314s  1280x800  wallpaper coverage   0.0%
+t+1324s  1280x800  wallpaper coverage   0.0%
+t+1334s  1280x800  wallpaper coverage   0.0%
+t+1345s  1280x800  wallpaper coverage   0.0%
+t+1355s  1280x800  wallpaper coverage   0.0%
+t+1365s  1280x800  wallpaper coverage   0.0%
+t+1376s  1280x800  wallpaper coverage   0.0%
+t+1386s  1280x800  wallpaper coverage   0.0%
+t+1396s  1280x800  wallpaper coverage   0.0%
+t+1407s  1280x800  wallpaper coverage   0.0%
+t+1417s  1280x800  wallpaper coverage   0.0%
+t+1427s  1280x800  wallpaper coverage   0.0%
+t+1438s  1280x800  wallpaper coverage   0.0%
+t+1448s  1280x800  wallpaper coverage   0.0%
+t+1458s  1280x800  wallpaper coverage   0.0%
+t+1469s  1280x800  wallpaper coverage   0.0%
+t+1479s  1280x800  wallpaper coverage   0.0%
+t+1489s  1280x800  wallpaper coverage   0.0%
+t+1500s  1280x800  wallpaper coverage   0.0%
+
+FAILED: last screen saved to /__w/d4rthv4der-linux/d4rthv4der-linux/boot-uefi/failure.png
+timed out after 1500s waiting for the niri desktop; best screen coverage was 0.0%
+Last screen:
+  size: 1280x800
+  #000000  4000 samples
+Serial log:
+  d4rthv4der login: [   82.730375] systemd[1]: Finished User Runtime Directory /run/user/0.
+  [   82.805315] systemd[1]: Starting User Manager for UID 0...
+  [   82.929197] (systemd)[587]: [0;1;39mpam_warn(systemd-user:setcred): function=[pam_sm_setcred] flags=0x8002 service=[systemd-user] terminal=[] user=[root] ruser=[<unknown>] rhost=[<unknown>][0m
+  [   82.931624] (systemd)[587]: pam_unix(systemd-user:session): session opened for user root(uid=0) by root(uid=0)
+  [   82.950373] systemd-logind[551]: New session '2' of user 'root' with class 'manager-early' and type 'unspecified'.
+  [   83.000074] NetworkManager[549]: <info>  [1796680151.5670] policy: set 'Wired connection 1' (enp0s2) as default for IPv6 routing and DNS
+  [   84.098411] systemd-timesyncd[450]: Contacted time server 98.115.43.239:123 (1.arch.pool.ntp.org).
+  [   84.101276] systemd-timesyncd[450]: Initial clock synchronization to Mon 2026-12-07 21:49:12.563825 UTC.
+  [   84.360709] NetworkManager[549]: <info>  [1796680152.9264] manager: NetworkManager state is now CONNECTED_GLOBAL
+  [   85.169562] systemd[587]: Queued start job for default target Main User Target.
+  [   85.192237] systemd[587]: Created slice User Application Slice.
+  [   85.193854] systemd[587]: Reached target Paths.
+  [   85.195382] systemd[587]: Reached target Timers.
+  [   85.205664] systemd[587]: Starting D-Bus User Message Bus Socket...
+  [   85.207541] systemd[587]: Listening on GnuPG network certificate management daemon.
+  [   85.209467] systemd[587]: Listening on GnuPG cryptographic agent and passphrase cache (access for web browsers).
+  [   85.211464] systemd[587]: Listening on GnuPG cryptographic agent and passphrase cache (restricted).
+  [   85.213243] systemd[587]: Listening on GnuPG cryptographic agent (ssh-agent emulation).
+  [   85.214891] systemd[587]: Listening on GnuPG cryptographic agent and passphrase cache.
+  [   85.216708] systemd[587]: Listening on GnuPG public key management service.
+  [   85.218869] systemd[587]: Listening on p11-kit server.
+  [   85.220466] systemd[587]: PipeWire PulseAudio skipped, unmet condition check ConditionUser=!root
+  [   85.221877] systemd[587]: PipeWire Multimedia System Sockets skipped, unmet condition check ConditionUser=!root
+  [   85.251890] systemd[587]: Listening on Query the User Interactively for a Password.
+  [   85.255613] systemd[587]: Listening on Disk Image Download Service Socket.
+  [   85.277852] systemd[587]: Listening on Journal Log Access Socket.
+  [   85.280365] systemd[587]: Listening on Virtual Machine and Container Registration Service Socket.
+  [   85.313341] systemd[587]: Listening on Simple File System Backed Storage Provider.
+  [   85.423474] systemd[587]: Listening on D-Bus User Message Bus Socket.
+  [   85.425256] systemd[587]: Reached target Sockets.
+  [   85.426315] systemd[587]: Reached target Basic System.
+  [   85.427314] systemd[587]: Reached target Main User Target.
+  [   85.428313] systemd[587]: Startup finished in 2.388s.
+  [   85.431611] systemd[1]: Started User Manager for UID 0.
+  [   85.453645] systemd[1]: Started Session 1 of User root.
+  [   85.491374] login[574]: [0;1;39mROOT LOGIN ON tty1[0m
+  [  109.734593] systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+  [  910.086186] systemd[1]: Starting Cleanup of Temporary Directories...
+  [  911.189293] systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
+  [  911.191955] systemd[1]: Finished Cleanup of Temporary Directories.
+QEMU log:
+  (empty)

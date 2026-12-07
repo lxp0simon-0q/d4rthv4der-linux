@@ -1,0 +1,267 @@
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001HBdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00005 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x2,0xFFFF,0x0)
+[0m[30m[40m[2J[001;001H[0m[37m[40m[0m[30m[40m[2J[001;001H[0m[37m[40m[002;068HGNU GRUB  version 2:2.16-1
+
+[004;002H┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐[005;002H│[005;159H│[006;002H│[006;159H│[007;002H│[007;159H│[008;002H│[008;159H│[009;002H│[009;159H│[010;002H│[010;159H│[011;002H│[011;159H│[012;002H│[012;159H│[013;002H│[013;159H│[014;002H│[014;159H│[015;002H│[015;159H│[016;002H│[016;159H│[017;002H│[017;159H│[018;002H│[018;159H│[019;002H│[019;159H│[020;002H│[020;159H│[021;002H│[021;159H│[022;002H│[022;159H│[023;002H│[023;159H│[024;002H│[024;159H│[025;002H│[025;159H│[026;002H│[026;159H│[027;002H│[027;159H│[028;002H│[028;159H│[029;002H│[029;159H│[030;002H│[030;159H│[031;002H│[031;159H│[032;002H│[032;159H│[033;002H│[033;159H│[034;002H│[034;159H│[035;002H│[035;159H│[036;002H└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘[037;002H[038;002H     Use the ▲ and ▼ keys to select which entry is highlighted.                                                                                          
+      Press enter to boot the selected OS, `e' to edit the commands before booting or `c' for a command-line. ESC to return previous menu.                [005;160H [0m[30m[47m[005;003H*1) Live Environment - niri desktop, runs in RAM (UEFI)                                                                                                     [0m[37m[40m[005;158H[006;003H 2) Installer Mode - install d4rthv4der Linux to the hard drive (UEFI)                                                                                      [006;158H[007;003H Reboot                                                                                                                                                     [007;158H[008;003H Power off                                                                                                                                                  [008;158H[009;003H                                                                                                                                                            [009;158H[010;003H                                                                                                                                                            [010;158H[011;003H                                                                                                                                                            [011;158H[012;003H                                                                                                                                                            [012;158H[013;003H                                                                                                                                                            [013;158H[014;003H                                                                                                                                                            [014;158H[015;003H                                                                                                                                                            [015;158H[016;003H                                                                                                                                                            [016;158H[017;003H                                                                                                                                                            [017;158H[018;003H                                                                                                                                                            [018;158H[019;003H                                                                                                                                                            [019;158H[020;003H                                                                                                                                                            [020;158H[021;003H                                                                                                                                                            [021;158H[022;003H                                                                                                                                                            [022;158H[023;003H                                                                                                                                                            [023;158H[024;003H                                                                                                                                                            [024;158H[025;003H                                                                                                                                                            [025;158H[026;003H                                                                                                                                                            [026;158H[027;003H                                                                                                                                                            [027;158H[028;003H                                                                                                                                                            [028;158H[029;003H                                                                                                                                                            [029;158H[030;003H                                                                                                                                                            [030;158H[031;003H                                                                                                                                                            [031;158H[032;003H                                                                                                                                                            [032;158H[033;003H                                                                                                                                                            [033;158H[034;003H                                                                                                                                                            [034;158H[035;003H                                                                                                                                                            [035;158H[035;160H [005;158H[040;001H   The highlighted entry will be executed automatically in 10s.                                                                                                [005;158H[040;001H   The highlighted entry will be executed automatically in 9s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 8s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 7s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 6s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 5s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 4s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 3s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 2s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 1s.                                                                                                 [005;158H[040;001H   The highlighted entry will be executed automatically in 0s.                                                                                                 [005;158H[0m[30m[40m[2J[001;001H[0m[37m[40m  Booting `1) Live Environment - niri desktop, runs in RAM (UEFI)'
+
+P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=a96f8f47c3704989bf728b1fd0223cca;user=root;hostname=d4rthv4der;machineid=5d049767e7b34006b082e9e5e9b71f0d;bootid=0eb06620e357401a8d29e2117a31189b;pid=1;pidfdid=1;comm=systemd;type=boot\[   23.377510] systemd[1]: Starting Flush Journal to Persistent Storage...
+[   23.831442] systemd[1]: Started User Database Manager.
+[   23.838982] systemd[1]: Load Kernel Module overlay skipped, unmet condition check ConditionKernelModuleLoaded=!overlay
+[   23.842001] systemd[1]: Starting Load Kernel Module tun...
+[   23.845432] systemd[1]: Finished Flush Journal to Persistent Storage.
+[   24.032358] systemd[1]: modprobe@tun.service: Deactivated successfully.
+[   24.035835] systemd[1]: Finished Load Kernel Module tun.
+[   24.069560] systemd[1]: Starting Namespace Resource Manager...
+[   24.699006] systemd[1]: Finished Coldplug All udev Devices.
+[   56.306473] systemd-nsresourced[432]: userns-restrict BPF-LSM program userns_restrict_path_chown now attached.
+[   56.318943] systemd-nsresourced[432]: userns-restrict BPF-LSM program userns_restrict_path_mkdir now attached.
+[   56.333367] systemd-nsresourced[432]: userns-restrict BPF-LSM program userns_restrict_path_mknod now attached.
+[   56.347939] systemd-nsresourced[432]: userns-restrict BPF-LSM program userns_restrict_path_symlink now attached.
+[   56.362378] systemd-nsresourced[432]: userns-restrict BPF-LSM program userns_restrict_path_link now attached.
+[   56.388281] systemd-nsresourced[432]: userns-restrict BPF-LSM program userns_restrict_file_open now attached.
+[   56.402741] systemd-nsresourced[432]: userns-restrict BPF-LSM program userns_restrict_path_rename now attached.
+[   56.417590] systemd-nsresourced[432]: userns-restrict BPF-LSM program userns_restrict_file_ioctl now attached.
+[   56.431653] systemd-nsresourced[432]: userns-restrict BPF-LSM program userns_restrict_file_ioctl_compat now attached.
+[   56.446027] systemd-nsresourced[432]: userns-restrict BPF-LSM program userns_restrict_sb_kern_mount now attached.
+[   56.461681] systemd-nsresourced[432]: userns-restrict BPF-LSM program userns_restrict_task_fix_setgroups now attached.
+[   56.492534] systemd-nsresourced[432]: userns-restrict BPF-LSM program userns_restrict_retire_userns_sysctls now attached.
+[   56.513289] systemd[1]: Started Namespace Resource Manager.
+[   56.924039] systemd[1]: Finished Create Static Device Nodes in /dev gracefully.
+[   56.952403] systemd[1]: Starting Create System Users...
+[   57.234648] systemd[1]: Finished Create System Users.
+[   57.302378] systemd[1]: Starting Journal Metrics Report Socket...
+[   57.339669] systemd[1]: Starting Journal Log Access Socket...
+[   57.372224] systemd[1]: Starting Network Name Resolution...
+[   57.388670] systemd[1]: Starting Create Static Device Nodes in /dev...
+[   57.434521] systemd[1]: Listening on Journal Metrics Report Socket.
+[   57.447463] systemd[1]: Listening on Journal Log Access Socket.
+[   57.877209] systemd[1]: Finished Create Static Device Nodes in /dev.
+[   57.881344] systemd[1]: Reached target Preparation for Local File Systems.
+[   57.883790] systemd[1]: Repartition Root Disk skipped, no trigger condition checks were met.
+[   57.902270] systemd[1]: Starting Rule-based Manager for Device Events and Files...
+[   57.938498] systemd[1]: Virtual Machine and Container Storage (Compatibility) skipped, unmet condition check ConditionPathExists=/var/lib/machines.raw
+[   57.941907] systemd[1]: Reached target Virtual Machines and Containers.
+[   57.943590] systemd[1]: Listening on Disk Image Download Service Socket.
+[   58.021363] systemd-resolved[445]: Positive Trust Anchors:
+[   58.024436] systemd-resolved[445]: . IN DS 20326 8 2 e06d44b80b8f1d39a95c0b0d7c65d08458e880409bbc683457104237c7f8ec8d
+[   58.026935] systemd-resolved[445]: . IN DS 38696 8 2 683d2d0acb8c9b712a1948b27f741219298d0a450d612c483af444a4c0fb2b16
+[   58.029180] systemd-resolved[445]: Negative trust anchors: home.arpa 10.in-addr.arpa 16.172.in-addr.arpa 17.172.in-addr.arpa 18.172.in-addr.arpa 19.172.in-addr.arpa 20.172.in-addr.arpa 21.172.in-addr.arpa 22.172.in-addr.arpa 23.172.in-addr.arpa 24.172.in-addr.arpa 25.172.in-addr.arpa 26.172.in-addr.arpa 27.172.in-addr.arpa 28.172.in-addr.arpa 29.172.in-addr.arpa 30.172.in-addr.arpa 31.172.in-addr.arpa 170.0.0.192.in-addr.arpa 171.0.0.192.in-addr.arpa 168.192.in-addr.arpa d.f.ip6.arpa ipv4only.arpa resolver.arpa corp home internal intranet lan local private test
+[   58.145666] systemd-resolved[445]: Using system hostname 'd4rthv4der'.
+[   58.223625] systemd-udevd[449]: Using default interface naming scheme 'v261'.
+[   58.227228] systemd[1]: Started Network Name Resolution.
+[   58.230279] systemd[1]: Reached target Host and Network Name Lookups.
+[   58.252123] systemd[1]: Starting Network Time Synchronization...
+[   58.813524] systemd[1]: Started Network Time Synchronization.
+[   58.818788] systemd[1]: Reached target System Time Set.
+[   58.956927] systemd[1]: Started Rule-based Manager for Device Events and Files.
+[   58.986843] systemd[1]: Starting Network Management...
+[   59.537552] systemd[1]: Found device /dev/zram0.
+[   59.574233] systemd[1]: Starting Create swap on /dev/zram0...
+[   60.175714] systemd-makefs[484]: Formatting /dev/zram0 as swap
+[   60.359417] systemd-makefs[484]: /dev/zram0 successfully formatted as swap (label "zram0", uuid dedf34c3-7771-4c47-8fa3-514045aba070)
+[   60.406854] systemd[1]: Finished Create swap on /dev/zram0.
+[   60.478398] systemd[1]: Found device /dev/ttyS0.
+[   60.541054] systemd[1]: Activating swap Compressed Swap on /dev/zram0...
+[   62.421687] systemd[1]: Activated swap Compressed Swap on /dev/zram0.
+[   62.495790] systemd[1]: Reached target Swaps.
+[   62.551106] systemd[1]: Mounting Temporary Directory /tmp...
+[   62.989587] systemd[1]: Mounted Temporary Directory /tmp.
+[   63.352991] systemd[1]: Reached target Local File Systems.
+[   63.391643] systemd-networkd[457]: lo: Link UP
+[   63.404168] systemd-networkd[457]: lo: Gained carrier
+[   63.497322] systemd[1]: Listening on Boot Loader Control Service Socket.
+[   63.545273] systemd[1]: Listening on Load/Save RF Kill Switch Status /dev/rfkill Watch.
+[   63.634683] systemd[1]: Listening on System Extension Image Management.
+[   63.704567] systemd[1]: Listening on Boot Loader UKI Auto-Link on Completed System Update.
+[   63.814510] systemd[1]: Listening on System Extension and Configuration Refresh on Completed System Update.
+[   63.865312] systemd[1]: Set Up Additional Binary Formats skipped, no trigger condition checks were met.
+[   63.881464] systemd-networkd[457]: eth0: Interface name change detected, renamed to enp0s2.
+[   63.886407] systemd[1]: Update Boot Loader Random Seed skipped, no trigger condition checks were met.
+[   63.924584] systemd[1]: Starting Automatic Boot Loader Update...
+[   63.934502] systemd[1]: Merge System Configuration Images into /etc/ skipped, no trigger condition checks were met.
+[   63.969438] systemd[1]: Starting Save Transient machine-id to Disk...
+[   63.984289] systemd[1]: Merge System Extension Images into /usr/ and /opt/ skipped, no trigger condition checks were met.
+[   64.006654] systemd[1]: Starting Create System Files and Directories...
+[   64.057122] systemd[1]: Starting Load JSON user/group Records from Credentials...
+[   64.202979] bootctl[508]: Couldn't find EFI system partition, skipping.
+[   64.389825] systemd[1]: Starting Listen Kernel Core Dump Socket...
+[   64.465699] systemd[1]: etc-machine\x2did.mount: Deactivated successfully.
+[   64.497737] systemd[1]: Started Network Management.
+[   64.530893] systemd[1]: Finished Automatic Boot Loader Update.
+[   64.553036] systemd[1]: Finished Save Transient machine-id to Disk.
+[   64.582945] systemd[1]: Finished Load JSON user/group Records from Credentials.
+[   64.830445] systemd[1]: Starting Enable Persistent Storage in systemd-networkd...
+[   64.851476] systemd[1]: Starting Virtual Console Setup...
+[   65.211830] systemd[1]: Finished Enable Persistent Storage in systemd-networkd.
+[   65.890172] systemd-vconsole-setup[519]: [0;1;39mConfiguration of first virtual console was skipped, ignoring remaining ones.[0m
+[   65.927401] systemd[1]: Finished Virtual Console Setup.
+[   66.594725] systemd[1]: Started Listen Kernel Core Dump Socket.
+[   66.646100] systemd[1]: Starting Kernel Core Pattern Register...
+[   66.725305] systemd[1]: Finished Create System Files and Directories.
+[   66.769580] systemd[1]: Starting Rebuild Dynamic Linker Cache...
+[   66.789398] systemd[1]: Starting Rebuild Journal Catalog...
+[   66.809776] systemd[1]: Starting Record System Boot/Shutdown in UTMP...
+[   67.004570] systemd[1]: Finished Kernel Core Pattern Register.
+[   67.209423] systemd[1]: Finished Record System Boot/Shutdown in UTMP.
+[   67.328487] systemd[1]: Finished Rebuild Journal Catalog.
+[   77.312935] systemd[1]: Finished Rebuild Dynamic Linker Cache.
+[   77.330499] systemd[1]: Starting Update is Completed...
+[   77.457480] systemd[1]: Finished Update is Completed.
+[   77.461728] systemd[1]: Reached target System Initialization.
+[   77.472634] systemd[1]: Started Refresh existing PGP keys of archlinux-keyring regularly.
+[   77.474740] systemd[1]: Started Daily verification of password and group files.
+[   77.476658] systemd[1]: Started Daily Cleanup of Temporary Directories.
+[   77.478484] systemd[1]: Reached target Timer Units.
+[   77.483505] systemd[1]: Listening on D-Bus System Message Bus Socket.
+[   77.490327] systemd[1]: GnuPG network certificate management daemon for /etc/pacman.d/gnupg skipped, unmet condition check ConditionPathIsReadWrite=/etc/pacman.d/gnupg
+[   77.492517] systemd[1]: GnuPG cryptographic agent and passphrase cache (access for web browsers) for /etc/pacman.d/gnupg skipped, unmet condition check ConditionPathIsReadWrite=/etc/pacman.d/gnupg
+[   77.494590] systemd[1]: GnuPG cryptographic agent and passphrase cache (restricted) for /etc/pacman.d/gnupg skipped, unmet condition check ConditionPathIsReadWrite=/etc/pacman.d/gnupg
+[   77.496559] systemd[1]: GnuPG cryptographic agent (ssh-agent emulation) for /etc/pacman.d/gnupg skipped, unmet condition check ConditionPathIsReadWrite=/etc/pacman.d/gnupg
+[   77.498775] systemd[1]: GnuPG cryptographic agent and passphrase cache for /etc/pacman.d/gnupg skipped, unmet condition check ConditionPathIsReadWrite=/etc/pacman.d/gnupg
+[   77.500852] systemd[1]: GnuPG public key management service for /etc/pacman.d/gnupg skipped, unmet condition check ConditionPathIsReadWrite=/etc/pacman.d/gnupg
+[   77.550384] systemd[1]: Listening on Authorization Manager Agent Helper.
+[   77.553841] systemd[1]: Listening on User Login Management Varlink Socket.
+[   77.556717] systemd[1]: Listening on Virtual Machine and Container Registration Service Socket.
+[   77.558761] systemd[1]: Reached target Socket Units.
+[   77.606304] systemd[1]: Starting D-Bus System Message Bus...
+[   77.608814] systemd[1]: TPM PCR Barrier (Initialization) skipped, unmet condition check ConditionSecurity=measured-os
+[   78.017242] systemd[1]: Started D-Bus System Message Bus.
+[   78.024686] systemd[1]: Reached target Basic System.
+[   78.047802] systemd[1]: Starting Network Manager...
+[   78.081291] systemd[1]: Starting Home Area Manager...
+[   78.146250] systemd[1]: Starting User Login Management...
+[   78.152437] systemd[1]: TPM PCR Barrier (User) skipped, unmet condition check ConditionSecurity=measured-os
+[   78.363969] dbus-broker-launch[547]: Ready
+[   78.491923] systemd-homed[550]: Watching /home.
+[   78.548456] systemd[1]: Started Home Area Manager.
+[   78.558470] systemd[1]: Finished Home Area Activation.
+[   78.774682] NetworkManager[549]: <info>  [1796680147.3413] NetworkManager (version 1.58.1-3) is starting... (boot:0eb06620-e357-401a-8d29-e2117a31189b)
+[   78.777826] NetworkManager[549]: <info>  [1796680147.3438] Read config: /etc/NetworkManager/NetworkManager.conf, /usr/lib/NetworkManager/conf.d/20-connectivity.conf
+[   78.840111] systemd-logind[551]: New seat seat0.
+[   78.883389] systemd-logind[551]: Watching system buttons on /dev/input/event0 (Power Button)
+[   78.889044] systemd-logind[551]: Watching system buttons on /dev/input/event1 (AT Translated Set 2 keyboard)
+[   78.899480] systemd[1]: Started User Login Management.
+[   79.074945] NetworkManager[549]: <info>  [1796680147.6464] manager[0x5612eda13370]: monitoring kernel firmware directory '/lib/firmware'.
+[   79.134406] systemd[1]: Starting Hostname Service...
+[   79.638480] systemd[1]: Started Hostname Service.
+[   79.680222] NetworkManager[549]: <info>  [1796680148.2517] hostname: hostname: using hostnamed
+[   79.683199] NetworkManager[549]: <info>  [1796680148.2524] hostname: static hostname changed from (none) to "d4rthv4der"
+[   79.693860] NetworkManager[549]: <info>  [1796680148.2658] dns-mgr: init: dns=default,systemd-resolved rc-manager=symlink
+[   79.701624] NetworkManager[549]: <info>  [1796680148.2736] manager[0x5612eda13370]: rfkill: Wi-Fi hardware radio set enabled
+[   79.703441] NetworkManager[549]: <info>  [1796680148.2741] manager[0x5612eda13370]: rfkill: WWAN hardware radio set enabled
+[   79.829656] NetworkManager[549]: <info>  [1796680148.3990] Loaded device plugin: NMAtmManager (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-adsl.so)
+[   79.849320] NetworkManager[549]: <info>  [1796680148.4211] Loaded device plugin: NMBluezManager (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-bluetooth.so)
+[   79.859814] NetworkManager[549]: <info>  [1796680148.4317] Loaded device plugin: NMOvsFactory (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-ovs.so)
+[   79.968626] NetworkManager[549]: <info>  [1796680148.5399] Loaded device plugin: NMTeamFactory (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-team.so)
+[   79.977276] NetworkManager[549]: <info>  [1796680148.5491] Loaded device plugin: NMWifiFactory (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-wifi.so)
+[   79.985477] NetworkManager[549]: <info>  [1796680148.5573] Loaded device plugin: NMWwanFactory (/usr/lib/NetworkManager/1.58.1-3/libnm-device-plugin-wwan.so)
+[   79.993833] NetworkManager[549]: <info>  [1796680148.5657] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+[   79.997489] NetworkManager[549]: <info>  [1796680148.5670] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+[   79.999793] NetworkManager[549]: <info>  [1796680148.5678] manager: Networking is enabled by state file
+[   80.003943] NetworkManager[549]: <info>  [1796680148.5757] settings: Loaded settings plugin: keyfile (internal)
+[   80.019004] dbus-broker-launch[547]: [0;1;33m[0;1;38:5:185mActivation request for 'org.freedesktop.nm_dispatcher' failed: The systemd unit 'dbus-org.freedesktop.nm-dispatcher.service' could not be found.[0m
+[   80.038802] NetworkManager[549]: <info>  [1796680148.6107] dhcp: init: Using DHCP client 'internal'
+[   80.045566] NetworkManager[549]: <info>  [1796680148.6174] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+[   80.109728] NetworkManager[549]: <info>  [1796680148.6814] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+[   80.120639] NetworkManager[549]: <info>  [1796680148.6926] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+[   80.137697] NetworkManager[549]: <info>  [1796680148.7096] device (lo): Activation: starting connection 'lo' (ef75d90f-b76d-48e9-8a29-85dbcfa1b977)
+[   80.151491] NetworkManager[549]: <info>  [1796680148.7232] manager: (enp0s2): new Ethernet device (/org/freedesktop/NetworkManager/Devices/2)
+[   80.176864] NetworkManager[549]: <info>  [1796680148.7488] settings: (enp0s2): created default wired connection 'Wired connection 1'
+[   80.179462] NetworkManager[549]: <info>  [1796680148.7494] device (enp0s2): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+[   80.229736] systemd-networkd[457]: enp0s2: Link UP
+[   80.242671] systemd-networkd[457]: enp0s2: Gained carrier
+[   80.247712] systemd[1]: Started Network Manager.
+[   80.251330] NetworkManager[549]: <info>  [1796680148.8221] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+[   80.261678] systemd[1]: Reached target Network.
+[   80.274521] NetworkManager[549]: <info>  [1796680148.8449] ovsdb: disconnected from ovsdb
+[   80.280972] NetworkManager[549]: <info>  [1796680148.8489] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+[   80.284928] NetworkManager[549]: <info>  [1796680148.8553] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+[   80.290189] NetworkManager[549]: <info>  [1796680148.8603] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+[   80.292766] systemd[1]: Starting Permit User Sessions...
+[   80.298442] NetworkManager[549]: <info>  [1796680148.8679] device (enp0s2): carrier: link connected
+[   80.315845] NetworkManager[549]: <info>  [1796680148.8850] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+[   80.325854] NetworkManager[549]: <info>  [1796680148.8975] device (enp0s2): state change: unavailable -> disconnected (reason 'carrier-changed', managed-type: 'full')
+[   80.341353] NetworkManager[549]: <info>  [1796680148.9121] policy: auto-activating connection 'Wired connection 1' (58922dd7-5c8d-3b49-b7a9-33a8d911ced6)
+[   80.352978] NetworkManager[549]: <info>  [1796680148.9245] device (enp0s2): Activation: starting connection 'Wired connection 1' (58922dd7-5c8d-3b49-b7a9-33a8d911ced6)
+[   80.356773] NetworkManager[549]: <info>  [1796680148.9281] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+[   80.362404] NetworkManager[549]: <info>  [1796680148.9343] device (enp0s2): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+[   80.367691] NetworkManager[549]: <info>  [1796680148.9397] manager: NetworkManager state is now CONNECTING
+[   80.374065] NetworkManager[549]: <info>  [1796680148.9459] device (enp0s2): state change: prepare -> config (reason 'none', managed-type: 'full')
+[   80.386537] NetworkManager[549]: <info>  [1796680148.9577] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+[   80.396203] NetworkManager[549]: <info>  [1796680148.9679] device (lo): Activation: successful, device activated.
+[   80.408371] NetworkManager[549]: <info>  [1796680148.9789] device (enp0s2): state change: config -> ip-config (reason 'none', managed-type: 'full')
+[   80.428741] NetworkManager[549]: <info>  [1796680149.0004] dhcp4 (enp0s2): activation: beginning transaction (timeout in 45 seconds)
+[   80.449282] systemd[1]: Finished Permit User Sessions.
+[   80.487851] systemd[1]: Started Getty on tty1.
+[   80.512250] systemd[1]: Started Serial Getty on ttyS0.
+[   80.519895] systemd[1]: Reached target Login Prompts.
+[   80.528492] systemd[1]: Reached target Multi-User System.
+[   80.531556] systemd[1]: Reached target Graphical Interface.
+[   80.534621] systemd[1]: Startup finished in 12.091s (kernel) + 1min 8.442s (userspace) = 1min 20.533s.
+[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J7[32766;32766H[6n8]3008;start=9d0b826b6c6144f484b7baad19dad31d;user=root;hostname=d4rthv4der;machineid=5d049767e7b34006b082e9e5e9b71f0d;bootid=0eb06620e357401a8d29e2117a31189b;pid=575;pidfdid=8318;comm=(agetty);servicename=serial-getty@ttyS0.service;invocationid=8157c6cf0da14bbc9fe14b156a548322;type=service\P+q6E616D65\[   81.506536] NetworkManager[549]: <info>  [1796680150.0733] dhcp4 (enp0s2): state changed new lease, address=10.0.2.15, acd pending
+[   81.550679] systemd[1]: systemd-vconsole-setup.service: Deactivated successfully.
+[   81.553840] systemd[1]: Stopped Virtual Console Setup.
+[   81.555313] systemd[1]: Stopping Virtual Console Setup...
+[   81.572637] systemd[1]: Starting Virtual Console Setup...
+[   81.712913] NetworkManager[549]: <info>  [1796680150.2841] dhcp4 (enp0s2): state changed new lease, address=10.0.2.15
+[   81.748716] systemd-timesyncd[450]: Network configuration changed, trying to establish connection.
+[   81.757008] NetworkManager[549]: <info>  [1796680150.3229] policy: set 'Wired connection 1' (enp0s2) as default for IPv4 routing and DNS
+[   81.836938] systemd-vconsole-setup[578]: [0;1;39mConfiguration of first virtual console was skipped, ignoring remaining ones.[0m
+[   81.850868] systemd[1]: Finished Virtual Console Setup.
+[   81.862479] systemd-resolved[445]: enp0s2: Bus client set default route setting: yes
+[   81.897344] systemd-resolved[445]: enp0s2: Bus client set DNS server list to: 10.0.2.3
+[   81.909731] NetworkManager[549]: <info>  [1796680150.4800] device (enp0s2): state change: ip-config -> ip-check (reason 'none', managed-type: 'full')
+[   81.933971] NetworkManager[549]: <info>  [1796680150.5058] device (enp0s2): state change: ip-check -> secondaries (reason 'none', managed-type: 'full')
+[   81.936719] NetworkManager[549]: <info>  [1796680150.5087] device (enp0s2): state change: secondaries -> activated (reason 'none', managed-type: 'full')
+[   81.942136] NetworkManager[549]: <info>  [1796680150.5141] manager: NetworkManager state is now CONNECTED_SITE
+[   81.945901] NetworkManager[549]: <info>  [1796680150.5179] device (enp0s2): Activation: successful, device activated.
+[   81.954158] NetworkManager[549]: <info>  [1796680150.5258] manager: startup complete
+[   81.964677] systemd-networkd[457]: enp0s2: Gained IPv6LL
+[   82.075673] login[574]: pam_unix(login:session): session opened for user root(uid=0) by root(uid=0)
+[   82.455394] systemd-logind[551]: New session '1' of user 'root' with class 'user-early' and type 'tty'.
+[   82.491668] systemd[1]: Created slice User Slice of UID 0.
+[   82.512398] systemd[1]: Starting User Runtime Directory /run/user/0...
+
+Arch Linux 7.3.7-arch1-1 (ttyS0)
+
+d4rthv4der login: [   82.730375] systemd[1]: Finished User Runtime Directory /run/user/0.
+[   82.805315] systemd[1]: Starting User Manager for UID 0...
+[   82.929197] (systemd)[587]: [0;1;39mpam_warn(systemd-user:setcred): function=[pam_sm_setcred] flags=0x8002 service=[systemd-user] terminal=[] user=[root] ruser=[<unknown>] rhost=[<unknown>][0m
+[   82.931624] (systemd)[587]: pam_unix(systemd-user:session): session opened for user root(uid=0) by root(uid=0)
+[   82.950373] systemd-logind[551]: New session '2' of user 'root' with class 'manager-early' and type 'unspecified'.
+[   83.000074] NetworkManager[549]: <info>  [1796680151.5670] policy: set 'Wired connection 1' (enp0s2) as default for IPv6 routing and DNS
+[   84.098411] systemd-timesyncd[450]: Contacted time server 98.115.43.239:123 (1.arch.pool.ntp.org).
+[   84.101276] systemd-timesyncd[450]: Initial clock synchronization to Mon 2026-12-07 21:49:12.563825 UTC.
+[   84.360709] NetworkManager[549]: <info>  [1796680152.9264] manager: NetworkManager state is now CONNECTED_GLOBAL
+[   85.169562] systemd[587]: Queued start job for default target Main User Target.
+[   85.192237] systemd[587]: Created slice User Application Slice.
+[   85.193854] systemd[587]: Reached target Paths.
+[   85.195382] systemd[587]: Reached target Timers.
+[   85.205664] systemd[587]: Starting D-Bus User Message Bus Socket...
+[   85.207541] systemd[587]: Listening on GnuPG network certificate management daemon.
+[   85.209467] systemd[587]: Listening on GnuPG cryptographic agent and passphrase cache (access for web browsers).
+[   85.211464] systemd[587]: Listening on GnuPG cryptographic agent and passphrase cache (restricted).
+[   85.213243] systemd[587]: Listening on GnuPG cryptographic agent (ssh-agent emulation).
+[   85.214891] systemd[587]: Listening on GnuPG cryptographic agent and passphrase cache.
+[   85.216708] systemd[587]: Listening on GnuPG public key management service.
+[   85.218869] systemd[587]: Listening on p11-kit server.
+[   85.220466] systemd[587]: PipeWire PulseAudio skipped, unmet condition check ConditionUser=!root
+[   85.221877] systemd[587]: PipeWire Multimedia System Sockets skipped, unmet condition check ConditionUser=!root
+[   85.251890] systemd[587]: Listening on Query the User Interactively for a Password.
+[   85.255613] systemd[587]: Listening on Disk Image Download Service Socket.
+[   85.277852] systemd[587]: Listening on Journal Log Access Socket.
+[   85.280365] systemd[587]: Listening on Virtual Machine and Container Registration Service Socket.
+[   85.313341] systemd[587]: Listening on Simple File System Backed Storage Provider.
+[   85.423474] systemd[587]: Listening on D-Bus User Message Bus Socket.
+[   85.425256] systemd[587]: Reached target Sockets.
+[   85.426315] systemd[587]: Reached target Basic System.
+[   85.427314] systemd[587]: Reached target Main User Target.
+[   85.428313] systemd[587]: Startup finished in 2.388s.
+[   85.431611] systemd[1]: Started User Manager for UID 0.
+[   85.453645] systemd[1]: Started Session 1 of User root.
+[   85.491374] login[574]: [0;1;39mROOT LOGIN ON tty1[0m
+[  109.734593] systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+[  910.086186] systemd[1]: Starting Cleanup of Temporary Directories...
+[  911.189293] systemd[1]: systemd-tmpfiles-clean.service: Deactivated successfully.
+[  911.191955] systemd[1]: Finished Cleanup of Temporary Directories.

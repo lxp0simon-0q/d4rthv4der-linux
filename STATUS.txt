@@ -1,0 +1,10 @@
+firmware: uefi
+commit: 91bbf06f9d14536fddc2ca3048b9cc2f886d85d2
+updated: 2026-12-07T22:13:10Z
+  total 584
+  -rw-r--r-- 1 root root 540672 Dec  7 21:47 OVMF_VARS.fd
+  -rw-r--r-- 1 root root     94 Dec  7 22:13 STATUS.txt
+  -rw-r--r-- 1 root root   4032 Dec  7 22:12 failure.png
+  -rw-r--r-- 1 root root  11100 Dec  7 22:12 harness.log
+  -rw-r--r-- 1 root root      0 Dec  7 21:47 qemu.log
+  -rw-r--r-- 1 root root  35893 Dec  7 22:02 serial.log
