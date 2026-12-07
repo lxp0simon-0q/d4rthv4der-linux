@@ -1,0 +1,10 @@
+# mkarchiso output
+out/
+work/
+*.iso
+*.sha256
+
+# Injected at build time by .github/scripts/build-paru.sh
+archiso/airootfs/usr/bin/paru
+archiso/airootfs/etc/paru.conf
+archiso/airootfs/usr/share/d4rthv4der/paru.pkg.tar.zst

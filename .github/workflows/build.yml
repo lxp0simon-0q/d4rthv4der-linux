@@ -1,0 +1,57 @@
+name: Build d4rthv4der Linux ISO
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build ISO
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    # GitHub only offers Ubuntu runners, so we run a real Arch Linux
+    # container inside the free runner. --privileged is required by
+    # mkarchiso (it bind-mounts /proc, /sys and /dev into the chroot).
+    container:
+      image: archlinux:base-devel
+      options: --privileged
+
+    steps:
+      # git must exist before actions/checkout runs
+      - name: Install build tools
+        run: |
+          pacman -Syu --noconfirm --needed \
+            archiso grub syslinux dosfstools mtools libisoburn squashfs-tools \
+            git base-devel sudo openssl
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # paru is not in the official Arch repos, so we build the prebuilt
+      # paru-bin package here and drop the binary + package into the profile.
+      - name: Build paru (AUR helper)
+        run: bash .github/scripts/build-paru.sh archiso
+
+      - name: Build ISO with mkarchiso
+        run: |
+          mkdir -p out
+          mkarchiso -v -w /tmp/archiso-work -o out archiso
+          ls -lh out/
+
+      - name: Show ISO details
+        run: |
+          for f in out/*.iso; do
+            echo "::notice::Built $f ($(du -h "$f" | cut -f1))"
+          done
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: d4rthv4der-linux-iso
+          path: |
+            out/*.iso
+            out/*.sha256
+          if-no-files-found: error
+          retention-days: 30

@@ -1,0 +1,57 @@
+# Packages installed onto the hard drive by d4rthv4der-install.
+# Keep in sync with archiso/packages.x86_64
+
+## Base
+base
+base-devel
+linux
+linux-firmware
+intel-ucode
+mkinitcpio
+nano
+less
+sudo
+git
+dbus
+
+## Graphics (Haswell iGPU of the i5-4210U)
+mesa
+
+## Desktop
+niri
+xwayland-satellite
+alacritty
+fuzzel
+waybar
+swaybg
+yazi
+btop
+fish
+eza
+bat
+ripgrep
+zoxide
+
+## Network / audio
+networkmanager
+wpa_supplicant
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+curl
+
+## Browser
+firefox
+
+## Low-RAM helper
+zram-generator
+
+## Boot loaders / tools used by the installer
+grub
+efibootmgr
+dosfstools
+
+## Fonts (needed by waybar/fuzzel icons)
+ttf-jetbrains-mono-nerd
+ttf-dejavu

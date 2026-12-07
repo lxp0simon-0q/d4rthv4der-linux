@@ -1,0 +1,266 @@
+#!/usr/bin/env bash
+# ===========================================================================
+#  d4rthv4der Linux - guided installer
+#  Runs from the live ISO (Installer Mode boot entry), as root.
+#  It erases ONE disk, installs Arch Linux from the official mirrors, and
+#  copies the exact same desktop, configs and package set as the live ISO.
+# ===========================================================================
+set -Eeuo pipefail
+
+SHARE_DIR=/usr/share/d4rthv4der
+TARGET_HOSTNAME=d4rthv4der
+MNT=/mnt
+
+trap 'rc=$?; echo; echo "!!! Installation failed (exit code $rc) at line $LINENO: $BASH_COMMAND"; echo "!!! The target disk can be re-installed by running this installer again."; exit $rc' ERR
+
+say()  { printf '\n\033[1;31m==>\033[0m \033[1m%s\033[0m\n' "$*"; }
+info() { printf '    %s\n' "$*"; }
+die()  { printf '\n\033[1;31mERROR:\033[0m %s\n' "$*" >&2; exit 1; }
+
+ask() {
+    local prompt="$1" default="${2-}" answer=""
+    if [[ -n "$default" ]]; then
+        read -r -p "    $prompt [$default]: " answer || true
+        printf '%s' "${answer:-$default}"
+    else
+        read -r -p "    $prompt: " answer || true
+        printf '%s' "$answer"
+    fi
+}
+
+ask_secret() {
+    local prompt="$1" value=""
+    read -r -s -p "    $prompt: " value || true
+    echo
+    printf '%s' "$value"
+}
+
+[[ $EUID -eq 0 ]] || die "The installer must run as root."
+
+clear || true
+cat <<'BANNER'
+  ┌──────────────────────────────────────────────────────────────┐
+  │            d4rthv4der Linux - guided installation            │
+  │                                                              │
+  │  This installs Arch Linux + the niri desktop + all the       │
+  │  custom d4rthv4der configs onto ONE disk.                    │
+  │  ALL DATA ON THAT DISK WILL BE ERASED.                       │
+  └──────────────────────────────────────────────────────────────┘
+BANNER
+echo
+info "Press Ctrl+C at any time to abort (nothing is written until you type ERASE)."
+read -r -p "    Press Enter to start..." _
+
+# ---------------------------------------------------------------------------
+say "Step 1/7 - Checking the internet connection"
+# ---------------------------------------------------------------------------
+attempt=0
+until curl -fsS --max-time 10 https://archlinux.org/ >/dev/null 2>&1; do
+    attempt=$((attempt + 1))
+    (( attempt <= 3 )) || die "No internet connection. Packages cannot be downloaded."
+    info "No internet. Connect Wi-Fi first, for example:"
+    info "  nmcli device wifi list"
+    info "  nmcli device wifi connect \"YOUR-WIFI\" password \"YOUR-PASSWORD\""
+    read -r -p "    Press Enter to retry..." _
+done
+info "Internet connection OK."
+
+# ---------------------------------------------------------------------------
+say "Step 2/7 - Choosing the target disk"
+# ---------------------------------------------------------------------------
+lsblk -dpo NAME,SIZE,MODEL,TYPE | grep -v ' loop' || true
+echo
+info "Do NOT choose the USB stick you booted from."
+DISK="$(ask 'Disk to erase and install to (example: /dev/sda)')"
+[[ -n "$DISK" ]] || die "No disk given."
+[[ -b "$DISK" ]] || die "'$DISK' is not a block device."
+info "Selected: $DISK"
+lsblk -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINT "$DISK" || true
+echo
+CONFIRM="$(ask "Type ERASE to wipe $DISK")"
+[[ "$CONFIRM" == "ERASE" ]] || die "Aborted by user, nothing was changed."
+
+# ---------------------------------------------------------------------------
+say "Step 3/7 - Partitioning and formatting"
+# ---------------------------------------------------------------------------
+umount -R "$MNT" 2>/dev/null || true
+swapoff -a 2>/dev/null || true
+
+wipefs -af "$DISK" >/dev/null
+# GPT layout: 1 MiB BIOS boot (for legacy BIOS), 512 MiB EFI, rest = root
+sfdisk --wipe always "$DISK" >/dev/null <<'PARTEOF'
+label: gpt
+size=1M,type=21686148-6449-6E6F-744E-656564454649,name=bios
+size=512M,type=C12A7328-F81F-11D2-BA4B-00A0C93EC93B,name=EFI
+type=0FC63DAF-8483-4772-8E79-3D69D8477DE4,name=d4rthv4der
+PARTEOF
+
+if [[ "$DISK" =~ [0-9]$ ]]; then SUFFIX=p; else SUFFIX=; fi
+ESP="${DISK}${SUFFIX}2"
+ROOT="${DISK}${SUFFIX}3"
+
+for _ in 1 2 3 4 5 6 7 8 9 10; do
+    [[ -b "$ESP" && -b "$ROOT" ]] && break
+    udevadm settle || true
+    sleep 1
+done
+[[ -b "$ESP" && -b "$ROOT" ]] || die "Partitions did not appear. Reboot and try again."
+
+mkfs.fat -F 32 -n D4RTHV4DER "$ESP" >/dev/null
+mkfs.ext4 -F -L d4rthv4der "$ROOT" >/dev/null
+
+mount "$ROOT" "$MNT"
+mkdir -p "$MNT/boot"
+mount "$ESP" "$MNT/boot"
+info "Mounted root on $MNT and EFI on $MNT/boot."
+
+ROOT_UUID="$(blkid -s UUID -o value "$ROOT")"
+[[ -n "$ROOT_UUID" ]] || die "Could not read the root UUID."
+
+# ---------------------------------------------------------------------------
+say "Step 4/7 - Installing packages (10-30 minutes on a slow connection)"
+# ---------------------------------------------------------------------------
+[[ -f "$SHARE_DIR/packages.installer" ]] || die "Missing $SHARE_DIR/packages.installer"
+mapfile -t PKGS < <(grep -vE '^[[:space:]]*(#|$)' "$SHARE_DIR/packages.installer")
+info "${#PKGS[@]} packages: ${PKGS[*]}"
+pacstrap -K "$MNT" "${PKGS[@]}"
+
+# ---------------------------------------------------------------------------
+say "Step 5/7 - Copying the d4rthv4der configuration"
+# ---------------------------------------------------------------------------
+rm -rf "$MNT/etc/skel/.config"
+cp -a /etc/skel/.config "$MNT/etc/skel/"
+
+install -d "$MNT/etc/fish/conf.d"
+cp /etc/fish/conf.d/00-d4rthv4der.fish "$MNT/etc/fish/conf.d/00-d4rthv4der.fish"
+
+cp /etc/systemd/zram-generator.conf "$MNT/etc/systemd/zram-generator.conf"
+
+mkdir -p "$MNT/usr/share/d4rthv4der"
+if [[ -f "$SHARE_DIR/paru.pkg.tar.zst" ]]; then
+    install -d "$MNT/var/cache/d4rthv4der"
+    cp "$SHARE_DIR/paru.pkg.tar.zst" "$MNT/var/cache/d4rthv4der/"
+fi
+
+genfstab -U "$MNT" >> "$MNT/etc/fstab"
+info "fstab:"
+sed 's/^/      /' "$MNT/etc/fstab"
+
+# ---------------------------------------------------------------------------
+say "Step 6/7 - Account, timezone and keyboard"
+# ---------------------------------------------------------------------------
+USERNAME="$(ask 'Username' 'd4rth')"
+[[ "$USERNAME" =~ ^[a-z_][a-z0-9_-]*$ ]] || die "Invalid username '$USERNAME'."
+USERPASS="$(ask_secret "Password for $USERNAME")"
+USERPASS2="$(ask_secret "Repeat password for $USERNAME")"
+[[ "$USERPASS" == "$USERPASS2" ]] || die "Passwords do not match."
+[[ -n "$USERPASS" ]] || die "Empty password is not allowed."
+ROOTPASS="$(ask_secret 'Password for root')"
+[[ -n "$ROOTPASS" ]] || die "Empty password is not allowed."
+
+TZ="$(ask 'Timezone (example: Europe/Berlin, UTC for none)' 'UTC')"
+[[ -e "/usr/share/zoneinfo/$TZ" ]] || die "Unknown timezone '$TZ'."
+KEYMAP="$(ask 'Keyboard layout (us, de, fr, es, ...)' 'us')"
+
+VCONSOLE_KEYMAP="$KEYMAP"
+if [[ ! -e "/usr/share/kbd/keymaps/$KEYMAP.map.gz" ]]; then
+    info "No text-console keymap for '$KEYMAP', the console stays on 'us'."
+    info "The graphical desktop still uses '$KEYMAP'."
+    VCONSOLE_KEYMAP=us
+fi
+
+# Rewrite the niri keyboard layout
+NIRI_CONF="$MNT/etc/skel/.config/niri/config.kdl"
+if [[ -f "$NIRI_CONF" ]]; then
+    # only the quoted xkb line inside "input { keyboard { xkb { ... } } }",
+    # never the "layout {" block below it
+    sed -i -E "s|^([[:space:]]*layout[[:space:]]+)\"[^\"]*\"|\\1\"$KEYMAP\"|" "$NIRI_CONF"
+fi
+
+if [[ -d /sys/firmware/efi ]]; then
+    FIRMWARE=uefi
+else
+    FIRMWARE=bios
+fi
+info "Firmware: $FIRMWARE | root UUID: $ROOT_UUID"
+
+# ---------------------------------------------------------------------------
+say "Step 7/7 - Configuring the installed system"
+# ---------------------------------------------------------------------------
+cat > "$MNT/root/d4rthv4der-finish.sh" <<CHROOT_SCRIPT
+set -Eeuo pipefail
+
+printf '%s\n' "$TARGET_HOSTNAME" > /etc/hostname
+printf '127.0.0.1 localhost\n::1 localhost\n127.0.1.1 %s.localdomain %s\n' \
+    "$TARGET_HOSTNAME" "$TARGET_HOSTNAME" > /etc/hosts
+
+ln -sf "/usr/share/zoneinfo/$TZ" /etc/localtime
+hwclock --systohc || true
+
+echo 'en_US.UTF-8 UTF-8' > /etc/locale.gen
+locale-gen
+echo 'LANG=en_US.UTF-8' > /etc/locale.conf
+echo 'KEYMAP=$VCONSOLE_KEYMAP' > /etc/vconsole.conf
+
+# --- user -----------------------------------------------------------------
+useradd -m -G wheel,video,audio,input,render -s /usr/bin/fish "$USERNAME"
+printf '%s:%s\n' "$USERNAME" "$USERPASS" | chpasswd
+printf 'root:%s\n' "$ROOTPASS" | chpasswd
+
+printf '%%wheel ALL=(ALL:ALL) ALL\n' > /etc/sudoers.d/10-wheel
+chmod 0440 /etc/sudoers.d/10-wheel
+
+# --- auto-login into niri, no display manager -----------------------------
+install -d /etc/systemd/system/getty@tty1.service.d
+printf '[Service]\nExecStart=\nExecStart=-/sbin/agetty --autologin %s --noclear %%I \$TERM\n' \
+    "$USERNAME" > /etc/systemd/system/getty@tty1.service.d/autologin.conf
+
+# --- services -------------------------------------------------------------
+systemctl enable NetworkManager.service
+systemctl enable systemd-timesyncd.service
+systemctl enable getty@tty1.service
+systemctl enable fstrim.timer
+
+# --- paru from the live ISO ----------------------------------------------
+if compgen -G '/var/cache/d4rthv4der/paru-*.pkg.tar.zst' > /dev/null; then
+    pacman -U --noconfirm /var/cache/d4rthv4der/paru-*.pkg.tar.zst
+fi
+
+# --- boot loader ----------------------------------------------------------
+if [[ "$FIRMWARE" == uefi ]]; then
+    bootctl --esp-path=/boot install
+    install -d /boot/loader/entries
+    printf 'default d4rthv4der.conf\ntimeout 3\nconsole-mode max\neditor no\n' \
+        > /boot/loader/loader.conf
+    printf 'title   d4rthv4der Linux\nlinux   /vmlinuz-linux\ninitrd  /initramfs-linux.img\noptions root=UUID=%s rw quiet loglevel=3 nowatchdog\n' \
+        "$ROOT_UUID" > /boot/loader/entries/d4rthv4der.conf
+else
+    grub-install --target=i386-pc "$DISK"
+    grub-mkconfig -o /boot/grub/grub.cfg
+fi
+
+mkinitcpio -P
+CHROOT_SCRIPT
+
+chmod 0755 "$MNT/root/d4rthv4der-finish.sh"
+arch-chroot "$MNT" /bin/bash /root/d4rthv4der-finish.sh
+rm -f "$MNT/root/d4rthv4der-finish.sh"
+
+sync
+umount -R "$MNT"
+
+cat <<DONE
+
+  ┌──────────────────────────────────────────────────────────────┐
+  │                 d4rthv4der Linux installed                   │
+  └──────────────────────────────────────────────────────────────┘
+
+  User      : $USERNAME  (auto-login, starts niri)
+  Hostname  : $TARGET_HOSTNAME
+  Packages  : $(wc -l < "$SHARE_DIR/packages.installer") from the official repos + paru
+  zram      : zstd, half of RAM (swap, no disk swap partition)
+  Boot      : $FIRMWARE
+
+  Remove the USB stick and reboot.
+
+DONE

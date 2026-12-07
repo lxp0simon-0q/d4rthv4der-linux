@@ -1,0 +1,96 @@
+/* d4rthv4der Linux - waybar theme (dark red / black) */
+
+@define-color bg        #120000;
+@define-color bg-alt    #1a0000;
+@define-color fg        #f3e3e3;
+@define-color fg-dim    #a07474;
+@define-color red       #c1121f;
+@define-color red-light #e5383b;
+@define-color red-dark  #5a0a0a;
+
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "DejaVu Sans", sans-serif;
+    font-size: 12px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: @bg;
+    color: @fg;
+    border-bottom: 2px solid @red-dark;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    padding: 0 6px;
+}
+
+#workspaces button {
+    padding: 0 8px;
+    color: @fg-dim;
+    background: transparent;
+    border-bottom: 2px solid transparent;
+}
+
+#workspaces button.focused,
+#workspaces button.active {
+    color: @red-light;
+    border-bottom: 2px solid @red;
+}
+
+#workspaces button.urgent {
+    color: @bg;
+    background: @red;
+}
+
+#window {
+    padding: 0 10px;
+    color: @fg-dim;
+}
+
+#clock {
+    padding: 0 12px;
+    color: @red-light;
+    font-weight: bold;
+}
+
+#pulseaudio,
+#network,
+#battery,
+#tray {
+    padding: 0 10px;
+    color: @fg;
+}
+
+#pulseaudio.muted {
+    color: @fg-dim;
+}
+
+#network.disconnected {
+    color: @red-light;
+}
+
+#battery.warning {
+    color: @red-light;
+}
+
+#battery.critical {
+    color: @bg;
+    background: @red;
+}
+
+#battery.charging {
+    color: @red-light;
+}
+
+tooltip {
+    background: @bg-alt;
+    border: 1px solid @red-dark;
+}
+
+tooltip label {
+    color: @fg;
+}

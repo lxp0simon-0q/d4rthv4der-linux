@@ -1,0 +1,55 @@
+# Packages installed into the d4rthv4der Linux live ISO.
+# Keep this in sync with archiso/airootfs/usr/share/d4rthv4der/packages.installer
+
+## Base
+base
+linux
+linux-firmware
+intel-ucode
+mkinitcpio
+mkinitcpio-archiso
+syslinux
+arch-install-scripts
+nano
+less
+sudo
+git
+dbus
+curl
+dosfstools
+
+## Graphics (Haswell iGPU of the i5-4210U)
+mesa
+
+## Desktop
+niri
+xwayland-satellite
+alacritty
+fuzzel
+waybar
+swaybg
+yazi
+btop
+fish
+eza
+bat
+ripgrep
+zoxide
+
+## Network / audio
+networkmanager
+wpa_supplicant
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+
+## Browser
+firefox
+
+## Low-RAM helper
+zram-generator
+
+## Fonts (needed by waybar/fuzzel icons)
+ttf-jetbrains-mono-nerd
+ttf-dejavu

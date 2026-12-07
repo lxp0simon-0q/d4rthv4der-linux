@@ -1,0 +1,61 @@
+# d4rthv4der Linux - alacritty (dark red / black)
+
+[window]
+padding = { x = 10, y = 8 }
+decorations = "None"
+opacity = 1.0
+
+[font]
+size = 11.0
+
+[font.normal]
+family = "JetBrainsMono Nerd Font"
+style = "Regular"
+
+[font.bold]
+family = "JetBrainsMono Nerd Font"
+style = "Bold"
+
+[colors.primary]
+background = "#0b0000"
+foreground = "#f3e3e3"
+dim_foreground = "#a07474"
+bright_foreground = "#ffffff"
+
+[colors.cursor]
+text = "#0b0000"
+cursor = "#c1121f"
+
+[colors.vi_mode_cursor]
+text = "#0b0000"
+cursor = "#e5383b"
+
+[colors.selection]
+text = "#ffffff"
+background = "#5a0a0a"
+
+[colors.normal]
+black = "#1a0000"
+red = "#c1121f"
+green = "#7a9e5b"
+yellow = "#c9a227"
+blue = "#7a5c8f"
+magenta = "#a03a4a"
+cyan = "#5c8a8a"
+white = "#e0cccc"
+
+[colors.bright]
+black = "#3a1010"
+red = "#e5383b"
+green = "#95b872"
+yellow = "#e0bc47"
+blue = "#9a7aad"
+magenta = "#c25060"
+cyan = "#79a6a6"
+white = "#ffffff"
+
+[scrolling]
+history = 10000
+
+[terminal]
+osc52 = "CopyPaste"
