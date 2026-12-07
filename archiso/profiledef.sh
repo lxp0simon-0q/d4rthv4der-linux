@@ -21,7 +21,10 @@ airootfs_image_tool_options=('-comp' 'zstd' '-Xcompression-level' '19' '-b' '1M'
 bootstrap_tarball_compression=('zstd' '-c' '-T0' '--long' '-19')
 # Messages stay on the physical screen (tty0) and are also mirrored to the
 # first serial port, which is how the CI boot test can read the live boot.
-kernel_params_x86_64="quiet loglevel=3 nowatchdog console=tty0 console=ttyS0,115200"
+# systemd.firstboot=off: the live ISO has no /etc/machine-id, so systemd
+# would otherwise run firstboot and wait on an interactive prompt before
+# the tty1 autologin ever starts.
+kernel_params_x86_64="quiet loglevel=3 nowatchdog systemd.firstboot=off console=tty0 console=ttyS0,115200"
 
 file_permissions=(
   ["/etc/shadow"]="0:0:400"
