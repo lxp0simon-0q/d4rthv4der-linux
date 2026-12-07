@@ -111,11 +111,14 @@ jobs:
           fi
           echo "Testing $iso"
           out="boot-${{ matrix.firmware }}"
+          mkdir -p "$out"
+          # harness.log is what the diag branch publishes: it carries the
+          # per-screenshot coverage numbers and the PASS/FAIL reason.
           python .github/scripts/qemu-smoke-test.py \
             --iso "$iso" \
             --firmware "${{ matrix.firmware }}" \
             --timeout 1500 \
-            --outdir "$out" &
+            --outdir "$out" > "$out/harness.log" 2>&1 &
           harness=$!
           while kill -0 "$harness" 2>/dev/null; do
             sleep 60
